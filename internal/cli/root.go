@@ -37,6 +37,7 @@ func NewRootCommand() *cobra.Command {
 	rootCmd.PersistentFlags().BoolVar(&opts.Debug, "debug", false,
 		"Enable verbose debug logging")
 
+	rootCmd.AddCommand(NewPathCommand())
 	rootCmd.AddCommand(NewVersionCommand())
 
 	return rootCmd
