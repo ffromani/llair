@@ -9,11 +9,14 @@ import (
 )
 
 type Options struct {
-	Debug bool
+	Debug   bool
+	Verbose int
 }
 
 func NewRootCommand() *cobra.Command {
-	opts := Options{}
+	opts := Options{
+		Verbose: 1,
+	}
 
 	rootCmd := &cobra.Command{
 		Use:   "llair",
@@ -34,9 +37,10 @@ func NewRootCommand() *cobra.Command {
 		},
 	}
 
-	rootCmd.PersistentFlags().BoolVar(&opts.Debug, "debug", false,
-		"Enable verbose debug logging")
+	rootCmd.PersistentFlags().IntVarP(&opts.Verbose, "verbose", "v", opts.Verbose, "Set logging verbosiness")
+	rootCmd.PersistentFlags().BoolVar(&opts.Debug, "debug", opts.Debug, "Enable debug logging (different from verbosiness)")
 
+	rootCmd.AddCommand(NewDFCommand(&opts))
 	rootCmd.AddCommand(NewPathCommand())
 	rootCmd.AddCommand(NewVersionCommand())
 

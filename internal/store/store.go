@@ -27,7 +27,6 @@ type Model struct {
 type Store struct {
 	basePath  string
 	modelsDir string
-	cacheDir  string
 }
 
 func New(basePath string) *Store {

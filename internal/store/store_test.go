@@ -11,7 +11,12 @@ import (
 
 func setupTestStore(t *testing.T) *Store {
 	t.Helper()
-	return New(t.TempDir())
+	st := New(t.TempDir())
+	_, err := st.EnsureCacheDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return st
 }
 
 func createTestModel(t *testing.T, st *Store, org, repo, file string, size int) {
